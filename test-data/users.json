@@ -1,0 +1,22 @@
+{
+    "shopper": {
+        "username": "demo_user",
+        "password": "Demo@123"
+    },
+    "storeManager": {
+        "username": "admin_user",
+        "password": "Demo@123"
+    },
+    "lockedUser": {
+        "username": "locked_user",
+        "password": "Demo@123"
+    },
+    "slowNetworkUser": {
+        "username": "slow_user",
+        "password": "Demo@123"
+    },
+    "buggyUser": {
+        "username": "buggy_user",
+        "password": "Demo@123"
+    }
+}
