@@ -1,5 +1,4 @@
 import { test, expect } from '../../../fixtures/test-fixtures';
-import products from '../../../test-data/products.json';
 
 
 test.use({ storageState: 'playwright/.auth/user.json' });

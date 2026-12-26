@@ -15,4 +15,8 @@ export class ProductPage {
     async sortProductsByPriceLowToHigh() {
         await this.page.getByRole('combobox', {name:'Sort by'}).selectOption('price-asc');
     }
+
+    async searchProduct(product: string) {
+        await this.page.getByPlaceholder('Search products…').fill(product);
+    }
 }
