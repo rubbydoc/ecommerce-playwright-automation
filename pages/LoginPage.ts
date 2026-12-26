@@ -1,13 +1,25 @@
-import { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
 
 export class LoginPage {
-  constructor(private page: Page) {}
+    readonly username: Locator;
+    readonly password: Locator;
+    readonly submit: Locator;
 
-  async navigate() {
-    await this.page.goto('/shop');
-  }
+    constructor(private readonly page: Page) {
+        this.username = page.getByLabel('Username');
+        this.password = page.getByLabel('Password');
+        this.submit = page.getByRole('button', {name:'Sign In'});
+    }
 
-  async login(username: string, password: string) {
-    // We'll implement this after verifying the page locators.
-  }
+
+    async open() {
+        await this.page.goto('/shop');
+    }
+
+    async login(username: string, password: string) {
+        await this.username.fill(username);
+        await this.password.fill(password);
+        await this.submit.click();
+
+    }
 }
