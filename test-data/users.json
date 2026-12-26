@@ -18,5 +18,9 @@
     "buggyUser": {
         "username": "buggy_user",
         "password": "Demo@123"
+    },
+       "invalidUser": {
+        "username": "demo_user",
+        "password": "invalid@123"
     }
 }

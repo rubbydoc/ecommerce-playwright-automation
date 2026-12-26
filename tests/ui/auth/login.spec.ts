@@ -10,3 +10,12 @@ test('NOVASHOP-01: Login with valid standard user', async ({ loginPage, page }) 
     await expect(page).toHaveURL(/\/shop\/products$/);
     await expect(page.getByTestId('product-card')).toHaveCount(12);
  });
+
+ test('NOVASHOP-07: Wrong password is rejected', async ({ loginPage, page }) => {
+    await loginPage.open();
+    await loginPage.login(
+        users.invalidUser.username, 
+        users.invalidUser.password
+    );
+    await expect(page.getByTestId('login-error')).toHaveText('Username and password do not match any user in this service');
+ });
