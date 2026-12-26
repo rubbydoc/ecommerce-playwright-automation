@@ -18,8 +18,10 @@ test('NOVASHOP-03: Apply SAVE10 coupon', async ({ productPage, cartPage, page })
         Number((await page.getByTestId(id).innerText()).replace(/[^0-9.]/g, ''));
 
     const subtotal = await getAmount('subtotal');
-    expect(await getAmount('discount')).toBeCloseTo(subtotal * 0.1, 2);
+    const discount = await getAmount('discount');
+    expect(discount).toBeCloseTo(subtotal * 0.1, 2);
     expect(await getAmount('total')).toBeLessThan(subtotal);
+   
 
 
 });

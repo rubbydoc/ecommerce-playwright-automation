@@ -6,7 +6,7 @@ import paymentDetails from '../../../test-data/payment.json';
 test.use({ storageState: 'playwright/.auth/user.json' });
 
 
-test('NOVASHOP-02: Buy a product end to end', async ({ loginPage, productPage, cartPage, checkoutPage, page }) => {
+test('NOVASHOP-02: Buy a product end to end', async ({ productPage, cartPage, checkoutPage, page }) => {
     await page.goto('/shop');
     await productPage.addToCart(products.headphones.name);
     await cartPage.openCart();
