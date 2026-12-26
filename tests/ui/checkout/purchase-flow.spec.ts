@@ -1,5 +1,4 @@
 import { test, expect } from '../../../fixtures/test-fixtures';
-import users from '../../../test-data/users.json';
 import products from '../../../test-data/products.json';
 import contact from '../../../test-data/contact.json';
 import paymentDetails from '../../../test-data/payment.json';

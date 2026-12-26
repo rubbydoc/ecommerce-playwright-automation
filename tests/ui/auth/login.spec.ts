@@ -9,7 +9,6 @@ test('NOVASHOP-01: Login with valid standard user', async ({ loginPage, page }) 
     );
     await expect(page).toHaveURL(/\/shop\/products$/);
     await expect(page.getByTestId('product-card')).toHaveCount(12);
-    await page.context().storageState({ path: 'playwright/.auth/user.json' });
  });
 
  test('NOVASHOP-07: Wrong password is rejected', async ({ loginPage, page }) => {
