@@ -20,4 +20,9 @@ export class CartPage {
     async checkout() {
         await this.page.getByTestId('checkout-button').click();
     }
+
+    async applyCoupon(couponCode: string) {
+        await this.page.getByTestId('coupon-input').fill(couponCode);
+        await this.page.getByTestId('apply-coupon').click();
+    }
 }

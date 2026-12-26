@@ -1,0 +1,25 @@
+import { test, expect } from '../../../fixtures/test-fixtures';
+import products from '../../../test-data/products.json';
+
+// Uses the saved login from auth.setup.ts
+test.use({ storageState: 'playwright/.auth/user.json' });
+
+
+
+test('NOVASHOP-03: Apply SAVE10 coupon', async ({ productPage, cartPage, page }) => {
+    await page.goto('/shop');
+    await productPage.addToCart(products.headphones.name);
+    await cartPage.openCart();
+    await expect(page.getByTestId('cart-item')).toHaveCount(1);
+    await cartPage.applyCoupon('SAVE10');
+    await expect(page.getByTestId('coupon-message')).toHaveText('SAVE10 applied — 10% off your order');
+
+    const getAmount = async (id: string) =>
+        Number((await page.getByTestId(id).innerText()).replace(/[^0-9.]/g, ''));
+
+    const subtotal = await getAmount('subtotal');
+    expect(await getAmount('discount')).toBeCloseTo(subtotal * 0.1, 2);
+    expect(await getAmount('total')).toBeLessThan(subtotal);
+
+
+});
