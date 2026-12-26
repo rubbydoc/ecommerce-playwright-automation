@@ -1,0 +1,16 @@
+{
+  "validCard": {
+    "name": "John Doe",
+    "number": "4242 4242 4242 4242",
+    "expiry": "12/30",
+    "cvv": "123"
+  },
+
+  "declinedCard": {
+    "name": "John Doe",
+    "number": "4000 0000 0000 0002",
+    "expiry": "12/30",
+    "cvv": "123"
+  }
+
+}
