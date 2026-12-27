@@ -2,7 +2,7 @@ import { test, expect } from '../../../fixtures/test-fixtures';
 import products from '../../../test-data/products.json';
 
 
-test.use({ storageState: 'playwright/.auth/user.json' });
+test.use({ storageState: 'playwright/.auth/demo.json' });
 
   test('NOVASHOP-05: Search narrows the grid', async ({ productPage, page }) => {
     await page.goto('/shop');

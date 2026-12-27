@@ -1,7 +1,7 @@
 import { test, expect } from '../../../fixtures/test-fixtures';
 
 
-test.use({ storageState: 'playwright/.auth/user.json' });
+test.use({ storageState: 'playwright/.auth/demo.json' });
 
 test('NOVASHOP-04: Sort products by price low to high', async ({ productPage, page }) => {
     await page.goto('/shop');

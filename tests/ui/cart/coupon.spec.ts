@@ -2,7 +2,7 @@ import { test, expect } from '../../../fixtures/test-fixtures';
 import products from '../../../test-data/products.json';
 
 // Uses the saved login from auth.setup.ts
-test.use({ storageState: 'playwright/.auth/user.json' });
+test.use({ storageState: 'playwright/.auth/demo.json' });
 
 
 

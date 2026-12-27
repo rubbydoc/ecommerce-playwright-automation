@@ -3,7 +3,7 @@ import products from '../../../test-data/products.json';
 import contact from '../../../test-data/contact.json';
 import paymentDetails from '../../../test-data/payment.json';
 
-test.use({ storageState: 'playwright/.auth/user.json' });
+test.use({ storageState: 'playwright/.auth/demo.json' });
 
 
 test('NOVASHOP-02: Buy a product end to end', async ({ productPage, cartPage, checkoutPage, page }) => {
