@@ -23,7 +23,7 @@ The current automated tests cover selected scenarios for:
 - Cart and coupon flow
 - Checkout and purchase flow
 
-The project uses existing test cases as its basis. Not all test cases have been automated yet.
+The project uses existing test cases as its basis. 
 
 ## Project Structure
 
