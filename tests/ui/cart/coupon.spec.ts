@@ -36,3 +36,15 @@ test('NOVASHOP-10: Invalid coupon code', async ({ productPage, cartPage, page })
 });
 
 
+test('NOVASHOP-13: FLAT20 below the $100 threshold', async ({ productPage, cartPage, page }) => {
+    await page.goto('/shop');
+    await productPage.addToCart('Lumen Desk Lamp');
+    await cartPage.openCart();
+    await expect(page.getByTestId('cart-item')).toHaveCount(1);
+    await cartPage.applyCoupon('FLAT20');
+    await expect(page.getByTestId('coupon-message')).toHaveText('FLAT20 needs a subtotal of at least $100');
+
+});
+
+
+
