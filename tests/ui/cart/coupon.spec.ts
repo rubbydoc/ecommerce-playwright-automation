@@ -21,7 +21,18 @@ test('NOVASHOP-03: Apply SAVE10 coupon', async ({ productPage, cartPage, page })
     const discount = await getAmount('discount');
     expect(discount).toBeCloseTo(subtotal * 0.1, 2);
     expect(await getAmount('total')).toBeLessThan(subtotal);
-   
 
 
 });
+
+test('NOVASHOP-10: Invalid coupon code', async ({ productPage, cartPage, page }) => {
+    await page.goto('/shop');
+    await productPage.addToCart(products.headphones.name);
+    await cartPage.openCart();
+    await expect(page.getByTestId('cart-item')).toHaveCount(1);
+    await cartPage.applyCoupon('ABC123');
+    await expect(page.getByTestId('coupon-message')).toHaveText('“ABC123” is not a valid coupon');
+
+});
+
+
