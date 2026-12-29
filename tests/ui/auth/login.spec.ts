@@ -31,4 +31,12 @@ test('NOVASHOP-01: Login with valid standard user', async ({ loginPage, page }) 
 
  });
 
+  test('NOVASHOP-09: Empty login form', async ({page }) => {
+    await page.goto('/shop');
+    await page.getByRole('button', {name:'Sign in'}).click()
+    await expect(page.getByTestId('login-error')).toHaveText('Username is required');
+
+ });
+
+
  
